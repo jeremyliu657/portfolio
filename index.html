@@ -493,6 +493,19 @@ body {
 .timeline-company { font-size: clamp(0.7rem,1.2vw,0.88rem); color:var(--gold); margin-bottom: clamp(0.3rem,0.8vh,0.7rem); }
 .timeline-desc    { font-size: clamp(0.76rem,1.4vw,1rem); color:var(--grey); line-height:1.65; }
 
+/* Timeline — current role accent (FDE) */
+.timeline-item.current { box-shadow: inset 3px 0 0 var(--gold); background: rgba(200,155,60,0.045); }
+.timeline-item.current::before { background: var(--gold); box-shadow: 0 0 12px rgba(200,155,60,0.8); }
+.timeline-item.current .timeline-period { color: var(--gold); }
+.current-badge {
+  display:inline-block; margin-left:0.5rem; padding:0.12rem 0.45rem;
+  font-size:0.6rem; font-weight:600; letter-spacing:0.5px; vertical-align:middle;
+  color:var(--gold); background:rgba(200,155,60,0.12);
+  border:1px solid rgba(200,155,60,0.35); border-radius:3px; white-space:nowrap;
+}
+.timeline-role-line { display:flex; align-items:center; flex-wrap:wrap; gap:0.15rem; margin-bottom:5px; }
+.timeline-role-line .timeline-role { margin-bottom:0; }
+
 /* ==============================
    SLIDE 4 — METRICS
 ============================== */
@@ -1110,6 +1123,7 @@ body {
 .timeline-item:nth-child(2) { animation-delay:0.3s; }
 .timeline-item:nth-child(3) { animation-delay:0.45s; }
 .timeline-item:nth-child(4) { animation-delay:0.6s; }
+.timeline-item:nth-child(5) { animation-delay:0.75s; }
 @keyframes slideInUp {
   from { opacity:0; transform:translateY(25px); }
   to   { opacity:1; transform:translateY(0); }
@@ -1172,10 +1186,11 @@ body {
   .career-nodes-svg { display:none!important; }
   .mobile-nodes { display:flex!important; }
   .timeline { flex-direction:column-reverse; gap:0.8rem; }
-  .timeline-item:nth-child(1) { animation-delay:0.6s; }
-  .timeline-item:nth-child(2) { animation-delay:0.45s; }
-  .timeline-item:nth-child(3) { animation-delay:0.3s; }
-  .timeline-item:nth-child(4) { animation-delay:0.15s; }
+  .timeline-item:nth-child(1) { animation-delay:0.75s; }
+  .timeline-item:nth-child(2) { animation-delay:0.6s; }
+  .timeline-item:nth-child(3) { animation-delay:0.45s; }
+  .timeline-item:nth-child(4) { animation-delay:0.3s; }
+  .timeline-item:nth-child(5) { animation-delay:0.15s; }
   .timeline::before { top:0; left:12px; right:auto; width:1px; height:100%; background:linear-gradient(180deg,var(--red) 0%,rgba(200,16,46,0.2) 100%); }
   .timeline-item { flex:none; padding:0.75rem 0.9rem 0.75rem 2rem!important; }
   .timeline-item::before { top:12px; left:4px; width:14px; height:14px; }
@@ -1490,6 +1505,16 @@ body {
   color: var(--grey-light);
   margin-top: -0.3rem;
 }
+.panel-text {
+  font-size: clamp(0.78rem, 1.6vw, 0.92rem);
+  color: var(--grey-light);
+  line-height: 1.75;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.panel-text:empty { display: none; }
+.panel-text p { margin: 0 0 0.6rem; }
+.panel-text p:last-child { margin-bottom: 0; }
 .panel-logo {
   width: 60px;
   height: 60px;
@@ -1775,7 +1800,7 @@ body {
     <div class="hero-layout">
       <div class="hero-content">
         <h1 class="hero-name reveal d2" data-i18n="hero-greeting">你好，我是<br><span>刘云江</span> Jeremy Liu</h1>
-        <div class="hero-sub reveal d3" data-i18n="hero-subtitle">职业经历 — TCG 游戏 · FMCG 快消 · 跨行业操盘手</div>
+        <div class="hero-sub reveal d3" data-i18n="hero-subtitle">职业经历 — AI 初创 · 游戏 IP · 快消 · 跨行业操盘手</div>
         <div class="hero-intro reveal d4">
           <p class="intro-greeting" data-i18n="hero-intro">Hi 👋 欢迎来到我的个人网站<br><span class="intro-break">你将全面了解我是谁</span></p>
           <div class="skill-row">
@@ -1837,7 +1862,7 @@ body {
       <div class="about-left">
         <span class="red-line reveal d1"></span>
         <h2 class="reveal d1" data-i18n="about-title">🔗 <span style="color:var(--red)">连点成线</span>，我的优势 WHO AM I</h2>
-        <p class="reveal d2" data-i18n="about-desc">从材料工程师到口译员，从快消管培生到游戏IP渠道经理——我的职业路径横跨多个行业。每一次跨越都让我积累更强的跨界整合能力，并将消费者洞察、数据分析与创意营销融合于一体。</p>
+        <p class="reveal d2" data-i18n="about-desc">从材料工程师到口译员，从快消管培生到游戏IP渠道经理，再到科技公益FDE——我的职业路径横跨多个行业。每一次跨越都让我积累更强的跨界整合能力，并将消费者洞察、数据分析与创意营销融合于一体。</p>
         <p class="reveal d3" data-i18n="about-edu" style="margin-top:0.6em;font-size:var(--small-size);color:var(--grey)"><span style="color:#e63946">本科</span>金属材料工程 <span style="color:#e63946">硕士</span>英语口译翻译</p>
         <div class="reveal d4" style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.5rem">
           <span class="skill-tag-hero" data-i18n="skill-销售管">销售管理</span>
@@ -1973,32 +1998,39 @@ body {
           <text x="80" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-1" style="opacity:0;transition:all 0.3s">金属材料工程</text>
         </g>
         <!-- Node 2 -->
-        <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node2')">
-          <circle cx="240" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
-          <circle cx="240" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
-          <text x="240" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2021-2024</text>
-          <text x="240" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-2" style="opacity:0;transition:all 0.3s">口译90余场</text>
+        <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node1')">
+          <circle cx="208" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
+          <circle cx="208" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
+          <text x="208" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2021-2024</text>
+          <text x="208" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-2" style="opacity:0;transition:all 0.3s">口译90余场</text>
         </g>
         <!-- Node 3 -->
-        <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node3')">
-          <circle cx="400" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
-          <circle cx="400" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
-          <text x="400" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2023-2024</text>
-          <text x="400" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-3" style="opacity:0;transition:all 0.3s">咨询顾问</text>
+        <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node2')">
+          <circle cx="336" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
+          <circle cx="336" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
+          <text x="336" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2023-2024</text>
+          <text x="336" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-3" style="opacity:0;transition:all 0.3s">咨询顾问</text>
         </g>
         <!-- Node 4 -->
         <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node3')">
-          <circle cx="560" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
-          <circle cx="560" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
-          <text x="560" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2024-2025</text>
-          <text x="560" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-4" style="opacity:0;transition:all 0.3s">卡夫亨氏</text>
+          <circle cx="464" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
+          <circle cx="464" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
+          <text x="464" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2024-2025</text>
+          <text x="464" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-4" style="opacity:0;transition:all 0.3s">卡夫亨氏</text>
         </g>
-        <!-- Node 5 (current) -->
+        <!-- Node 5 -->
         <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node4')">
+          <circle cx="592" cy="50" r="12" fill="transparent" stroke="#C8102E" stroke-width="2" class="node-outer" style="opacity:0;transition:all 0.3s"/>
+          <circle cx="592" cy="50" r="6" fill="#C8102E" class="node-inner" style="opacity:0;transition:all 0.3s"/>
+          <text x="592" y="80" text-anchor="middle" fill="#888" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2025-2026</text>
+          <text x="592" y="25" text-anchor="middle" fill="#fff" font-size="11" class="node-label" data-i18n="timeline-role-5" style="opacity:0;transition:all 0.3s">TCG渠道经理</text>
+        </g>
+        <!-- Node 6 (current) -->
+        <g class="career-node-group" style="cursor:pointer" onclick="openNodePanel('node5')">
           <circle cx="720" cy="50" r="16" fill="transparent" stroke="#C89B3C" stroke-width="3" class="node-outer" filter="url(#nodeGlow)" style="opacity:0;transition:all 0.3s"/>
           <circle cx="720" cy="50" r="8" fill="#C89B3C" class="node-inner" style="opacity:0;transition:all 0.3s"/>
-          <text x="720" y="80" text-anchor="middle" fill="#C89B3C" font-size="10" class="node-year" style="opacity:0;transition:all 0.3s">2025-2026</text>
-          <text x="720" y="20" text-anchor="middle" fill="#C89B3C" font-size="12" font-weight="600" class="node-label" data-i18n="timeline-role-5" style="opacity:0;transition:all 0.3s">TCG渠道经理</text>
+          <text x="720" y="80" text-anchor="middle" fill="#C89B3C" font-size="10" class="node-year" data-i18n="timeline-year-6" style="opacity:0;transition:all 0.3s">2026 – 至今</text>
+          <text x="720" y="20" text-anchor="middle" fill="#C89B3C" font-size="12" font-weight="600" class="node-label" data-i18n="timeline-role-6" style="opacity:0;transition:all 0.3s">科技公益 FDE</text>
         </g>
       </svg>
     </div>
@@ -2009,7 +2041,8 @@ body {
       <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--red);flex-shrink:0"></div><span style="font-size:0.68rem;color:var(--grey);min-width:80px" data-i18n="mob-period-1">2021–2024</span><span style="font-size:0.76rem;color:var(--white)" data-i18n="mob-role-2">口译 90余场</span></div>
       <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--red);flex-shrink:0"></div><span style="font-size:0.68rem;color:var(--grey);min-width:80px" data-i18n="mob-period-2">2023–2024</span><span style="font-size:0.76rem;color:var(--white)" data-i18n="mob-role-3">咨询顾问</span></div>
       <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--red);flex-shrink:0"></div><span style="font-size:0.68rem;color:var(--grey);min-width:80px" data-i18n="mob-period-3">2024–2025</span><span style="font-size:0.76rem;color:var(--white)" data-i18n="mob-role-4">卡夫亨氏</span></div>
-      <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:11px;height:11px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 7px rgba(200,155,60,0.7)"></div><span style="font-size:0.68rem;color:var(--gold);min-width:80px" data-i18n="mob-period-4">2025–2026</span><span style="font-size:0.78rem;color:var(--gold);font-weight:600" data-i18n="mob-role-5">TCG渠道经理 ★ 现职</span></div>
+      <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:9px;height:9px;border-radius:50%;background:var(--red);flex-shrink:0"></div><span style="font-size:0.68rem;color:var(--grey);min-width:80px" data-i18n="mob-period-4">2025–2026</span><span style="font-size:0.76rem;color:var(--white)" data-i18n="mob-role-5">TCG渠道经理</span></div>
+      <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:11px;height:11px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 7px rgba(200,155,60,0.7)"></div><span style="font-size:0.68rem;color:var(--gold);min-width:80px" data-i18n="mob-period-5">2026 – 至今</span><span style="font-size:0.78rem;color:var(--gold);font-weight:600" data-i18n="mob-role-6">科技公益 FDE ★ 现职</span></div>
     </div>
 
     <div class="timeline">
@@ -2037,6 +2070,12 @@ body {
         <div class="timeline-company" data-i18n="tl-co-4">姚记潮品 · 宝可梦 / 英雄联盟TCG符文战场 小程序活动上线</div>
         <div class="timeline-desc" data-i18n="tl-desc-4">负责上海50+门店运营和销售管理，主导英雄联盟TCG符文战场营销活动并成功向官方提案，实现玩家增长全国第一</div>
       </div>
+      <div class="timeline-item reveal d6 current" onclick="openNodePanel('node5')" style="cursor:pointer">
+        <div class="timeline-period">2026.06 — 至今</div>
+        <div class="timeline-role-line"><span class="timeline-role" data-i18n="tl-role-5">前沿部署工程师 · Forward Deployed Engineer</span><span class="current-badge" data-i18n="badge-current">★ 现职</span></div>
+        <div class="timeline-company" data-i18n="tl-co-5">益起共创 · 科技公益初创</div>
+        <div class="timeline-desc" data-i18n="tl-desc-5">对接公益机构落地 AI 数字化转型——从需求诊断、流程梳理，到系统配置与培训交付；已服务 20+ 家基金会与公益机构，落地合规自检 Agent 与小程序工作流</div>
+      </div>
     </div>
   </div>
   <div class="slide-num">03 / 09</div>
@@ -2050,6 +2089,7 @@ body {
     <div class="panel-logo" id="panelLogo"></div>
     <div class="panel-title" id="panelTitle"></div>
     <div class="panel-subtitle" id="panelSubtitle"></div>
+    <div class="panel-text" id="panelText"></div>
     <div class="panel-thumbs" id="panelThumbs"></div>
   </div>
 </div>
@@ -2708,6 +2748,24 @@ const panelData = {
       { src: "图片参考/潮品/我找到了卡牌和IP游戏的商业本质，相信社群的力量，相信共创的力量。社群是一个脆弱而强大的生态，只有得到社群的认可，建立坚固的情绪纽带，才能实现运营和销售指标的有效达成.jpg", alt: "我找到了卡牌和IP游戏的商业本质，相信社群的力量，相信共创的力量。社群是一个脆弱而强大的生态，只有得到社群的认可，建立坚固的情绪纽带，才能实现运营和销售指标的有效达成", alt_en: "Found the essence of card and IP gaming — believing in community power and co-creation. Community is fragile yet powerful — only with recognition and emotional bonds can we achieve goals" },
       { src: "图片参考/潮品/和客户建立良好的关系是另一个关键，因为要想卖出好创意活动的过程其实是和客户共同创作的过程。被客户信任，互相成就，是一件很幸运的事情.jpg", alt: "和客户建立良好的关系是另一个关键，因为要想卖出好创意活动的过程其实是和客户共同创作的过程。被客户信任，互相成就，是一件很幸运的事情", alt_en: "Building good client relationships is another key — the process of selling great ideas is actually co-creation with clients. Being trusted and growing together is a blessing" }
     ]
+  },
+  node5: {
+    title: "科技公益 FDE 经历",
+    title_en: "Tech for Good — FDE Experience",
+    subtitle: "2026.06 — 至今",
+    subtitle_en: "2026.06 — Present",
+    text: {
+      zh: "扮演公益业务与技术之间的「翻译者」——把机构的业务语言翻译成可落地的技术方案。负责从需求诊断、流程梳理、工具选型、原型验证到培训交付的全流程，并搭建知识库与 Agent，让机构在上线后能自己运维。目前持续服务 20+ 家基金会与公益机构。",
+      en: "Acting as the translator between mission and technology — turning each organization's operational language into a deployable technical solution. Owning the full path from requirement diagnosis, process mapping and tool selection through prototype validation, training delivery and iteration, while building the knowledge bases and agents that let organizations run their own systems afterward."
+    },
+    images: [
+      { src: "图片参考/节点5/01-团队与工作场景.jpg", alt: "01-团队与工作场景", alt_en: "01-Team and work setting" },
+      { src: "图片参考/节点5/02-公益机构现场.jpg", alt: "02-公益机构现场", alt_en: "02-On site at a nonprofit" },
+      { src: "图片参考/节点5/03-系统配置与交付.jpg", alt: "03-系统配置与交付", alt_en: "03-System configuration and delivery" },
+      { src: "图片参考/节点5/04-AI-Agent落地.jpg", alt: "04-AI-Agent落地", alt_en: "04-AI-Agent in production" },
+      { src: "图片参考/节点5/05-客户培训与共创.jpg", alt: "05-客户培训与共创", alt_en: "05-Client training and co-creation" },
+      { src: "图片参考/节点5/06-工作日常.jpg", alt: "06-工作日常", alt_en: "06-Everyday work" }
+    ]
   }
 };
 
@@ -2719,17 +2777,23 @@ function openNodePanel(nodeId) {
   const titleEl = document.getElementById('panelTitle');
   const subtitleEl = document.getElementById('panelSubtitle');
   const thumbsEl = document.getElementById('panelThumbs');
+  const textEl = document.getElementById('panelText');
   const logoMap = {
     node1: '图片参考/logo-interpreter/interpreter.svg',
     node2: '图片参考/logo-abc/ABC.jpg',
     node3: '图片参考/logo-kraft/khlogo.png',
-    node4: '图片参考/logo-yaopop/yaopop.png'
+    node4: '图片参考/logo-yaopop/yaopop.png',
+    node5: '图片参考/logo-yiqi/logo.png'
   };
   const logoPath = logoMap[nodeId];
   logoEl.innerHTML = logoPath ? `<img src="${logoPath}" alt="logo">` : '';
   titleEl.textContent = currentLang === 'en' && data.title_en ? data.title_en : data.title;
-  subtitleEl.textContent = data.subtitle;
-  thumbsEl.innerHTML = data.images.map(img => {
+  subtitleEl.textContent = currentLang === 'en' && data.subtitle_en ? data.subtitle_en : data.subtitle;
+  const panelText = data.text ? (currentLang === 'en' ? (data.text.en || data.text.zh) : data.text.zh) : '';
+  textEl.innerHTML = panelText ? `<p>${panelText}</p>` : '';
+  const images = data.images || [];
+  thumbsEl.style.display = images.length ? '' : 'none';
+  thumbsEl.innerHTML = images.map(img => {
     const displayAlt = currentLang === 'en' && img.alt_en ? img.alt_en : img.alt;
     return `
     <div class="panel-thumb-item" onclick="openPanelLightbox(this)">
@@ -3303,7 +3367,7 @@ window.addEventListener('DOMContentLoaded', function() {
 var I18N = {
   // Slide 1: HERO
   'hero-greeting': { zh: '👋 你好，我是<br><span>刘云江</span> Jeremy Liu', en: '👋 Hi, I\'m <span>Jeremy</span> Liu' },
-  'hero-subtitle': { zh: "职业经历 — TCG 游戏 · FMCG 快消 · 跨行业操盘手", en: "Experience: Gaming · FMCG · Cross-Industry Transformation" },
+  'hero-subtitle': { zh: "职业经历 — AI 初创 · 游戏 IP · 快消 · 跨行业操盘手", en: "Experience: AI Startup · Gaming IP · FMCG" },
   'hero-tagline': { zh: "个人价值：沟通 · 链接 · 利他", en: "Values: Communicate · Connect · Serve Others" },
   'hero-intro': { zh: "欢迎！你将全面了解我是谁", en: "Welcome! feel free to unplug me inside out" },
 
@@ -3323,7 +3387,7 @@ var I18N = {
 
   // Slide 2: ABOUT
   'about-title': { zh: "🔗 连点成线，我的优势 WHO AM I", en: "🔗 <span style=\"color:var(--red)\">Connecting the Dots</span> — My Strengths" },
-  'about-desc': { zh: "从材料工程师到口译员，从快消管培生到游戏IP渠道经理——我的职业路径横跨多个行业。每一次跨越都让我积累更强的跨界整合能力，并将消费者洞察、数据分析与创意营销融合于一体。", en: "From materials engineer to <span class=\"intro-label\">interpreter</span>, from FMCG trainee to gaming IP <span class=\"intro-label\">channel manager</span> — my career spans multiple industries. Each leap has strengthened my <span class=\"intro-label\">cross-industry integration</span>, merging consumer insights, data analytics, and creative marketing." },
+  'about-desc': { zh: "从材料工程师到口译员，从快消管培生到游戏IP渠道经理，再到科技公益FDE——我的职业路径横跨多个行业。每一次跨越都让我积累更强的跨界整合能力，并将消费者洞察、数据分析与创意营销融合于一体。", en: "From materials engineer to <span class=\"intro-label\">interpreter</span>, from FMCG trainee to gaming IP <span class=\"intro-label\">channel manager</span>, to tech-for-good <span class=\"intro-label\">FDE</span> — my career spans multiple industries. Each leap has strengthened my <span class=\"intro-label\">cross-industry integration</span>, merging consumer insights, data analytics, and creative marketing." },
   'about-edu': { zh: "本科金属材料工程 · 硕士英语口译翻译", en: "B.E. Metallic Materials · M.A. Interpretation & Translation" },
 
   // Slide 4: METRICS  
@@ -3376,21 +3440,25 @@ var I18N = {
   'resume-header': { zh: '📄 中英文简历-Resume', en: '📄 Resume (EN & CN)' },
   'resume-download': { zh: '⬇ 下载简历', en: '⬇ Download Resume' },
   'timeline-title': { zh: 'CAREER JOURNEY · 职业旅程', en: '<span class="intro-label">CAREER</span> JOURNEY' },
-  'timeline-role-1': { zh: '金属材料工程', en: 'Metallic Materials Engineering' },
-  'timeline-role-2': { zh: '口译90余场', en: '90+ Interpretation Sessions' },
+  'timeline-role-1': { zh: '金属材料工程', en: 'Materials Engineering' },
+  'timeline-role-2': { zh: '口译90余场', en: '90+ Interpretations' },
   'timeline-role-3': { zh: '咨询顾问', en: 'Consultant' },
   'timeline-role-4': { zh: '卡夫亨氏', en: 'Kraft Heinz' },
   'timeline-role-5': { zh: 'TCG渠道经理', en: 'TCG Channel Manager' },
+  'timeline-role-6': { zh: '科技公益 FDE', en: 'Tech for Good FDE' },
+  'timeline-year-6': { zh: '2026 – 至今', en: '2026 – Present' },
   // Mobile nodes
   'mob-period-1': { zh: '2021–2024', en: '2021–2024' },
   'mob-period-2': { zh: '2023–2024', en: '2023–2024' },
   'mob-period-3': { zh: '2024–2025', en: '2024–2025' },
   'mob-period-4': { zh: '2025–2026', en: '2025–2026' },
+  'mob-period-5': { zh: '2026 – 至今', en: '2026 – Present' },
   'mob-role-1': { zh: '金属材料工程', en: 'Metallic Materials' },
   'mob-role-2': { zh: '口译 90余场', en: '90+ Interpretations' },
   'mob-role-3': { zh: '咨询顾问', en: 'Consultant' },
   'mob-role-4': { zh: '卡夫亨氏', en: 'Kraft Heinz' },
-  'mob-role-5': { zh: 'TCG渠道经理 ★ 现职', en: 'TCG Channel Mgr ★ Current' },
+  'mob-role-5': { zh: 'TCG渠道经理', en: 'TCG Channel Manager' },
+  'mob-role-6': { zh: '科技公益 FDE ★ 现职', en: 'Tech for Good FDE ★ Current' },
 
   // Timeline item details
   'tl-role-1': { zh: '会议口译员', en: 'Conference Interpreter' },
@@ -3405,6 +3473,10 @@ var I18N = {
   'tl-role-4': { zh: 'TCG渠道终端经理', en: 'TCG Channel Terminal Manager' },
   'tl-co-4': { zh: '姚记潮品 · 宝可梦 / 英雄联盟TCG符文战场 小程序活动上线', en: 'Yaopop · Pokémon / LoL TCG Riftbound Mini Program Campaign Launched' },
   'tl-desc-4': { zh: '负责上海50+门店运营和销售管理，主导英雄联盟TCG符文战场营销活动并成功向官方提案，实现玩家增长全国第一', en: 'Managed 50+ Shanghai store operations and sales — led LoL TCG Riftbound marketing campaign, successfully pitched to Riot, achieving #1 national player growth' },
+  'tl-role-5': { zh: '前沿部署工程师 · Forward Deployed Engineer', en: 'Forward Deployed Engineer' },
+  'tl-co-5': { zh: '益起共创 · 科技公益初创', en: 'Yiqi-Cocreat · Tech for Good Startup' },
+  'tl-desc-5': { zh: '对接公益机构落地 AI 数字化转型——从需求诊断、流程梳理，到系统配置与培训交付；已服务 20+ 家基金会与公益机构，落地合规自检 Agent 与小程序工作流', en: 'Deploying AI-powered digital workflows for 20+ foundations and NGOs — from requirement diagnosis and process mapping to system configuration and training delivery; delivered compliance-check agents and mini-program workflows' },
+  'badge-current': { zh: '★ 现职', en: '★ Current' },
   'highlight-1-title': { zh: '跨行业快速学习', en: 'Fast Cross-Industry Learner' },
   'highlight-2-title': { zh: '客户目标导向', en: 'Client-Focused Delivery' },
   'highlight-3-title': { zh: '积极主人翁意识', en: 'Proactive Ownership' },
